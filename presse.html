@@ -1,0 +1,2228 @@
+<!DOCTYPE html>
+<html lang="rw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BEE GENERATION - Présentation</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #f6b026;
+            --secondary-color: #4a3600;
+            --accent-color: #e67e22;
+            --light-color: #fff9e6;
+            --dark-color: #2c3e50;
+            --success-color: #27ae60;
+            --slide-gradient: linear-gradient(135deg, #1a2a3a 0%, #2c3e50 50%, #1a2a3a 100%);
+            --card-gradient: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(255, 249, 230, 0.8));
+        }
+
+        body {
+            color: #333;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+            background: none;
+        }
+
+        .video-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .video-bg video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ANIMATION URUVUNGO RW'INYARWANDA */
+        @keyframes rwandaBeeFly {
+            0% {
+                transform: translate(-100px, 0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translate(calc(100vw + 100px), calc(100vh * var(--random-y))) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes rwandaBeeWings {
+            0%, 100% {
+                transform: scaleY(1);
+            }
+            50% {
+                transform: scaleY(0.7);
+            }
+        }
+
+        .rwanda-bee {
+            position: fixed;
+            z-index: -1;
+            pointer-events: none;
+            filter: blur(0.5px);
+        }
+
+        .bee-body {
+            width: 200px;
+            height: 100px;
+            background: linear-gradient(90deg, yellow 0%, orange 70%, chocolate 30%);
+            border-radius: 50% 20% 20% 50%;
+            position: relative;
+            box-shadow: 0 0 10px rgba(246, 176, 38, 0.3);
+        }
+
+        .bee-stripes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50% 20% 20% 50%;
+            overflow: hidden;
+        }
+
+        .stripe {
+            position: absolute;
+            width: 8px;
+            height: 100%;
+            background: #000000;
+        }
+
+        .stripe:nth-child(1) { left: 5px; }
+        .stripe:nth-child(2) { left: 15px; }
+        .stripe:nth-child(3) { left: 25px; }
+
+        .bee-wings {
+            position: absolute;
+            top: -15px;
+            left: 5px;
+            width: 30px;
+            height: 25px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .wing {
+            width: 12px;
+            height: 25px;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.9), rgba(200, 220, 255, 0.6) 40%, rgba(150, 180, 255, 0.3) 70%, transparent);
+            border-radius: 50% 50% 50% 50%;
+            animation: rwandaBeeWings 0.1s infinite;
+        }
+
+        .wing:nth-child(2) {
+            animation-delay: 0.05s;
+        }
+
+        .bee-head {
+            position: absolute;
+            left: -10px;
+            top: 3px;
+            width: 15px;
+            height: 15px;
+            background: #000000;
+            border-radius: 50%;
+        }
+
+        .bee-eye {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            top: 4px;
+        }
+
+        .bee-eye:nth-child(1) { left: 3px; }
+        .bee-eye:nth-child(2) { right: 3px; }
+
+        .bee-antenna {
+            position: absolute;
+            width: 8px;
+            height: 2px;
+            background: #000000;
+            top: -2px;
+            transform-origin: bottom center;
+        }
+
+        .bee-antenna:nth-child(3) {
+            left: 4px;
+            transform: rotate(-30deg);
+            animation: antennaMove1 0.3s infinite alternate;
+        }
+
+        .bee-antenna:nth-child(4) {
+            right: 4px;
+            transform: rotate(30deg);
+            animation: antennaMove2 0.3s infinite alternate 0.15s;
+        }
+
+        @keyframes antennaMove1 {
+            0% { transform: rotate(-25deg); }
+            100% { transform: rotate(-35deg); }
+        }
+
+        @keyframes antennaMove2 {
+            0% { transform: rotate(25deg); }
+            100% { transform: rotate(35deg); }
+        }
+
+        .bee-pollen {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: radial-gradient(circle at 30% 30%, #f6b026, #e67e22);
+            border-radius: 50%;
+            right: -5px;
+            top: 5px;
+            animation: pollenBounce 1s infinite alternate;
+        }
+
+        @keyframes pollenBounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-5px); }
+        }
+
+        .bee-trail {
+            position: absolute;
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(246, 176, 38, 0.3), transparent);
+            top: 10px;
+            left: -50px;
+            filter: blur(1px);
+        }
+
+        .slides-container {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 1;
+            transform: translateX(100%);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+            z-index: 2;
+        }
+
+        .slide.prev {
+            transform: translateX(-100%);
+            opacity: 0;
+        }
+
+        /* SLIDE CONTENT - TRANSPARENT & SMALLER */
+        .slide-content {
+            background: rgb(237, 234, 38);
+            backdrop-filter: blur(15px);
+            border-radius: 15px;
+            padding: 25px;
+            max-width: 900px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            position: relative;
+            transform: translateX(50px);
+            opacity: 1;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .slide.active .slide-content {
+            transform: translateX(0);
+            opacity: 0.85;
+            transition-delay: 0.2s;
+        }
+
+        /* ANIMATION DE PULSATION POUR LE TITRE */
+        @keyframes titlePulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .slide-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary-color);
+            animation: titlePulse 3s ease-in-out infinite;
+            animation-delay: 0.5s;
+        }
+
+        /* ANIMATION DE ROTATION POUR LE NUMERO */
+        @keyframes rotateNumber {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .slide-number {
+            background: linear-gradient(135deg, yellow, var(--accent-color));
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-right: 12px;
+            box-shadow: 0 4px 12px rgba(230, 126, 34, 0.3);
+            animation: rotateNumber 20s linear infinite;
+        }
+
+        .slide.active .slide-number {
+            animation-play-state: running;
+        }
+
+        /* ANIMATION DE GRADIENT POUR LE TITRE */
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .slide-title {
+            color: var(--secondary-color);
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color), var(--primary-color), var(--accent-color), var(--secondary-color));
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            animation: gradientShift 5s ease infinite;
+        }
+
+        .slide-body {
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+
+        .slide-body h3 {
+            color: var(--accent-color);
+            margin: 12px 0 8px;
+            font-size: 1.2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        /* ANIMATION DE SOULIGNEMENT POUR LES SOUS-TITRES */
+        @keyframes underlineExpand {
+            0% { width: 0; }
+            100% { width: 100%; }
+        }
+
+        .slide-body h3::after {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-color), var(--primary-color));
+            border-radius: 2px;
+        }
+
+        .slide.active .slide-body h3::after {
+            animation: underlineExpand 1s ease forwards;
+            animation-delay: 0.3s;
+        }
+
+        .slide-body ul, .slide-body ol {
+            margin-left: 15px;
+            margin-bottom: 12px;
+        }
+
+        /* ANIMATION EN CASCADE POUR LES LISTES */
+        @keyframes slideInListItem {
+            0% {
+                transform: translateX(-20px);
+                opacity: 0;
+            }
+            100% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .slide-body li {
+            margin-bottom: 6px;
+            padding-left: 6px;
+            transform: translateX(-15px);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .slide.active .slide-body li {
+            transform: translateX(0);
+            opacity: 1;
+            animation: slideInListItem 0.4s ease forwards;
+        }
+
+        /* Animation en cascade pour les éléments de liste */
+        .slide.active .slide-body li:nth-child(1) { animation-delay: 0.3s; }
+        .slide.active .slide-body li:nth-child(2) { animation-delay: 0.4s; }
+        .slide.active .slide-body li:nth-child(3) { animation-delay: 0.5s; }
+        .slide.active .slide-body li:nth-child(4) { animation-delay: 0.6s; }
+        .slide.active .slide-body li:nth-child(5) { animation-delay: 0.7s; }
+
+        /* ANIMATION DE SURVOL POUR LES ELEMENTS DE LISTE */
+        .slide-body li:hover {
+            transform: translateX(8px) !important;
+            color: var(--accent-color);
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        /* ANIMATION DE PULSATION POUR LES HIGHLIGHTS */
+        @keyframes highlightPulse {
+            0% { box-shadow: 0 0 0 0 rgba(246, 176, 38, 0.3); }
+            70% { box-shadow: 0 0 0 10px rgba(246, 176, 38, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(246, 176, 38, 0); }
+        }
+
+        .highlight {
+            background: linear-gradient(90deg, rgba(247, 165, 2, 0.08) 0%, rgba(246, 176, 38, 0.04) 100%);
+            border-left: 3px solid var(--primary-color);
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 0 8px 8px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* EFFET DE LUMIERE QUI PASSE SUR LE HIGHLIGHT */
+        @keyframes shineEffect {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .highlight::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.7s ease;
+        }
+
+        .slide.active .highlight::before {
+            animation: shineEffect 1.5s ease forwards;
+            animation-delay: 0.5s;
+        }
+
+        /* Table Styles */
+        .table-container {
+            overflow-x: auto;
+            margin: 12px 0;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        /* ANIMATION POUR LES LIGNES DU TABLEAU */
+        @keyframes tableRowAppear {
+            0% {
+                transform: translateY(15px);
+                opacity: 0;
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        table th {
+            background: linear-gradient(135deg, var(--secondary-color), var(--dark-color));
+            color: rgb(253, 253, 253);
+            padding: 10px;
+            text-align: left;
+            font-weight: 600;
+            white-space: nowrap;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* EFFET DE SURVOL SUR LES EN-TETES DE TABLEAU */
+        table th::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(87, 238, 145, 0.2), transparent);
+            transition: left 0.4s ease;
+        }
+
+        table th:hover::after {
+            left: 100%;
+        }
+
+        table td {
+            padding: 8px 10px;
+            border-bottom: 1px solid rgba(123, 58, 113, 0.1);
+            transform: translateY(15px);
+            opacity: 1;
+        }
+
+        .slide.active table tr td {
+            animation: tableRowAppear 0.4s ease forwards;
+        }
+
+        /* ANIMATION ECHALONNEE POUR LES LIGNES DU TABLEAU */
+        .slide.active table tr:nth-child(1) td { animation-delay: 0.2s; }
+        .slide.active table tr:nth-child(2) td { animation-delay: 0.3s; }
+        .slide.active table tr:nth-child(3) td { animation-delay: 0.4s; }
+        .slide.active table tr:nth-child(4) td { animation-delay: 0.5s; }
+        .slide.active table tr:nth-child(5) td { animation-delay: 0.6s; }
+
+        table tr {
+            background-color: rgba(151, 198, 195, 0.902);
+        }
+
+        /* ANIMATION DE SURVOL POUR LES LIGNES DU TABLEAU */
+        table tr {
+            transition: all 0.2s ease;
+        }
+
+        table tr:hover {
+            background-color: rgba(4, 253, 16, 0.08);
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(2, 239, 14, 0.936);
+        }
+
+        /* ANIMATION DE COULEUR POUR LA DERNIERE LIGNE */
+        @keyframes highlightRow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        table tr:last-child {
+            background: linear-gradient(90deg, rgba(112, 235, 5, 0.08), rgba(85, 240, 12, 0.15), rgba(13, 173, 74, 0.08));
+            background-size: 200% 200%;
+            animation: highlightRow 3s ease infinite;
+            font-weight: bold;
+        }
+
+        /* SWOT Grid */
+        .swot-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        /* ANIMATION DE BOUNCE POUR LES ITEMS SWOT */
+        @keyframes bounceIn {
+            0%, 20%, 40%, 60%, 80%, 100% {
+                animation-timing-function: cubic-bezier(0.215, 0.610, 0.355, 1.000);
+            }
+            0% {
+                opacity: 0;
+                transform: scale3d(0.3, 0.3, 0.3);
+            }
+            20% {
+                transform: scale3d(1.1, 1.1, 1.1);
+            }
+            40% {
+                transform: scale3d(0.9, 0.9, 0.9);
+            }
+            60% {
+                opacity: 1;
+                transform: scale3d(1.03, 1.03, 1.03);
+            }
+            80% {
+                transform: scale3d(0.97, 0.97, 0.97);
+            }
+            100% {
+                opacity: 1;
+                transform: scale3d(1, 1, 1);
+            }
+        }
+
+        /* CARD STYLES - TRANSPARENT */
+        .swot-item, .card {
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            transform: translateY(15px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .swot-item {
+            padding: 20px;
+            color: rgb(44, 11, 11);
+        }
+
+        .slide.active .swot-item {
+            transform: translateY(0);
+            opacity: 1;
+            animation: bounceIn 0.8s ease forwards;
+        }
+
+        .slide.active .swot-item:nth-child(1) { animation-delay: 0.3s; }
+        .slide.active .swot-item:nth-child(2) { animation-delay: 0.4s; }
+        .slide.active .swot-item:nth-child(3) { animation-delay: 0.5s; }
+        .slide.active .swot-item:nth-child(4) { animation-delay: 0.6s; }
+
+        /* ANIMATION DE PULSATION LÉGERE POUR LES ITEMS SWOT */
+        @keyframes pulseGlow {
+            0% {
+                box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+                transform: translateY(0);
+            }
+            100% {
+                box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15), 0 0 20px rgba(255, 255, 255, 0.1);
+                transform: translateY(-5px);
+            }
+        }
+
+        .swot-item:hover {
+            animation: pulseGlow 1.5s infinite alternate;
+        }
+
+        .strengths {
+            background: linear-gradient(135deg, rgba(1, 254, 27, 0.9), rgba(46, 204, 113, 0.9));
+        }
+
+        .weaknesses {
+            background: linear-gradient(135deg, rgba(252, 27, 2, 0.9), rgba(192, 57, 43, 0.9));
+        }
+
+        .opportunities {
+            background: linear-gradient(135deg, rgba(250, 250, 2, 0.9), rgba(164, 246, 1, 0.9));
+        }
+
+        .threats {
+            background: linear-gradient(135deg, rgba(176, 2, 245, 0.9), rgba(142, 68, 173, 0.9));
+        }
+
+        .swot-item h4 {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+
+        .swot-item h4 i {
+            margin-right: 8px;
+            font-size: 1.2rem;
+            animation: iconSpin 3s linear infinite;
+        }
+
+        @keyframes iconSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Financial Cards */
+        .financial-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        /* ANIMATION DE FLOTTEMENT POUR LES CARTES */
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .card {
+            background: rgba(13, 249, 84, 0.85);
+            backdrop-filter: none;
+            padding: 20px;
+            border-top: 4px solid var(--accent-color);
+        }
+
+        .slide.active .card {
+            transform: translateY(0);
+            opacity: 1;
+            animation: cardFloat 2.5s ease-in-out infinite;
+            background-color: #e67e22;
+        }
+          
+        .slide.active .card:nth-child(1) { animation-delay: 0.3s; }
+        .slide.active .card:nth-child(2) { animation-delay: 0.4s; }
+        .slide.active .card:nth-child(3) { animation-delay: 0.5s; }
+        .slide.active .card:nth-child(4) { animation-delay: 0.6s; }
+        .slide.active .card:nth-child(5) { animation-delay: 0.7s; }
+
+        /* ANIMATION DE SURVOL PLUS PRONONCEE POUR LES CARTES */
+        .card:hover {
+            animation: none !important;
+            transform: translateY(-12px) scale(1.03) !important;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+            background: rgba(58, 82, 44, 0.95);
+            transition: all 0.3s ease;
+        }
+
+        .card h4 {
+            color: var(--secondary-color);
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .card h4 i {
+            margin-right: 8px;
+            color: rgb(10, 190, 133);
+            animation: iconBounce 2s infinite;
+        }
+
+        @keyframes iconBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        /* Navigation Controls */
+        .nav-controls {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 100;
+           
+        }
+
+        /* ANIMATION DE PULSATION POUR LES BOUTONS */
+        @keyframes buttonPulse {
+            0% { transform: scale(1); box-shadow: 0 6px 16px rgba(230, 126, 34, 0.3); }
+            50% { transform: scale(1.1); box-shadow: 0 8px 20px rgba(230, 126, 34, 0.5); }
+            100% { transform: scale(1); box-shadow: 0 6px 16px rgba(230, 126, 34, 0.3); }
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: rgb(32, 85, 5);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            cursor: pointer;
+            box-shadow: 0 6px 16px rgba(230, 126, 34, 0.3);
+            transition: all 0.3s ease;
+            animation: buttonPulse 2s infinite;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-4px) scale(1.1);
+            box-shadow: 0 12px 25px rgba(230, 126, 34, 0.7);
+            animation: none;
+        }
+
+        .nav-btn:active {
+            transform: translateY(0) scale(0.95);
+        }
+
+        /* ANIMATION POUR LES BOUTONS PREV/NEXT */
+        @keyframes arrowGlow {
+            0%, 100% { text-shadow: 0 0 4px rgba(255, 255, 255, 0.4); }
+            50% { text-shadow: 0 0 12px rgba(255, 255, 255, 0.7), 0 0 20px rgba(255, 255, 255, 0.4); }
+        }
+
+        .nav-btn i {
+            animation: arrowGlow 2s infinite;
+        }
+
+        .slide-indicators {
+            position: fixed;
+            bottom: 90px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 100;
+        }
+
+        /* ANIMATION POUR LES INDICATEURS */
+        @keyframes indicatorPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .indicator.active {
+            background-color: var(--primary-color);
+            transform: scale(1.3);
+            animation: indicatorPulse 1.5s infinite;
+        }
+
+        /* ANIMATION POUR LES INDICATEURS AU SURVOL */
+        .indicator:hover {
+            transform: scale(1.5);
+            background-color: var(--accent-color);
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg,  orange,  yellow,  #ffcc00 /* ivangura rya orange na yellow */);
+            background-size: 200% 100%;
+            width: 0%;
+            z-index: 101;
+            transition: width 0.3s ease;
+            animation: progressGradient 3s linear infinite;
+        }
+
+        @keyframes progressGradient {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        /* Header */
+        .presentation-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(26, 42, 58, 0.8);
+            backdrop-filter: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+            animation: slideDownHeader 0.6s ease-out;
+        }
+
+        @keyframes slideDownHeader {
+            0% { transform: translateY(-100%); }
+            100% { transform: translateY(0); }
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-radius: 8px; /* smooth rounded corners */ 
+            box-shadow: 0 4px 12px rgba(210, 241, 96, 0.2); /* soft shadow for depth */ 
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+
+        }
+
+        /* ANIMATION DE VOL D'ABEILLE POUR LE LOGO */
+        @keyframes beeFly {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(4px, -4px) rotate(10deg); }
+            50% { transform: translate(8px, 0) rotate(0deg); }
+            75% { transform: translate(4px, 4px) rotate(-10deg); }
+            100% { transform: translate(0, 0) rotate(0deg); }
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--primary-color);
+            animation: beeFly 2s ease-in-out infinite;
+        }
+
+        .logo-text h1 {
+            color: rgb(0, 255, 0);
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* EFFET DE TEXTE QUI APPARAIT */
+        .logo-text h1::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(249, 245, 2, 0.9);
+            animation: textReveal 1.2s ease forwards;
+        }
+
+        @keyframes textReveal {
+            0% { left: 0; }
+            100% { left: 100%; }
+        }
+
+        .logo-text h2 {
+            color: rgba(12, 235, 164, 0.8);
+            font-size: 0.9rem;
+            font-weight: 300;
+            opacity: 0;
+            animation: fadeInText 0.8s ease forwards;
+            animation-delay: 0.8s;
+        }
+
+        @keyframes fadeInText {
+            0% { opacity: 0; transform: translateY(8px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-counter {
+            color: rgb(29, 225, 15);
+            font-size: 1rem;
+            font-weight: 600;
+            background: rgba(14, 8, 184, 0.1);
+            padding: 6px 15px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+            animation: counterGlow 3s infinite alternate;
+        }
+
+        @keyframes counterGlow {
+            0% { box-shadow: 0 0 8px rgba(255, 255, 255, 0.08); }
+            100% { box-shadow: 0 0 15px rgba(218, 150, 16, 0.25); }
+        }
+
+        /* ANIMATION POUR LES PARAGRAPHES */
+        @keyframes fadeInUp {
+            0% {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .slide.active .slide-body p {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        .slide.active .slide-body p:nth-child(1) { animation-delay: 0.2s; }
+        .slide.active .slide-body p:nth-child(2) { animation-delay: 0.3s; }
+        .slide.active .slide-body p:nth-child(3) { animation-delay: 0.4s; }
+
+        /* EFFET DE BRILLANCE SUR LES BORDURES */
+        @keyframes borderGlow {
+            0%, 100% { 
+                border-color: rgba(255, 255, 255, 0.2);
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15), 0 0 8px rgba(246, 176, 38, 0.08);
+            }
+            50% { 
+                border-color: rgba(246, 176, 38, 0.3);
+                box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15), 0 0 15px rgba(246, 176, 38, 0.2);
+            }
+        }
+
+        .slide-content {
+            animation: borderGlow 3s infinite alternate;
+        }
+
+        /* Scrollbar styling */
+        .slide-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .slide-content::-webkit-scrollbar-track {
+            background: rgba(193, 151, 15, 0.2);
+            border-radius: 3px;
+        }
+
+        .slide-content::-webkit-scrollbar-thumb {
+            background: var(--primary-color);
+            border-radius: 3px;
+        }
+
+        .slide-content::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-color);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .slide-content {
+                padding: 20px;
+                width: 95%;
+                max-width: 850px;
+            }
+            
+            .slide-title {
+                font-size: 1.6rem;
+            }
+            
+            .swot-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .rwanda-bee {
+                transform: scale(0.8);
+            }
+            
+            .financial-cards {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 15px;
+            }
+            
+            .slide-content {
+                padding: 18px;
+                width: 96%;
+            }
+            
+            .slide-title {
+                font-size: 1.3rem;
+            }
+            
+            .slide-body {
+                font-size: 0.95rem;
+            }
+            
+            .nav-btn {
+                width: 45px;
+                height: 45px;
+                font-size: 1.1rem;
+            }
+            
+            .presentation-header {
+                padding: 12px 20px;
+            }
+            
+            .logo-text h1 {
+                font-size: 1.3rem;
+            }
+            
+            .rwanda-bee {
+                transform: scale(0.6);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .slide-header {
+                flex-direction: column;
+                text-align: center;
+                gap: 12px;
+            }
+            
+            .slide-number {
+                margin-right: 0;
+            }
+            
+            .financial-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .rwanda-bee {
+                transform: scale(0.5);
+            }
+            
+            .slide-indicators {
+                bottom: 80px;
+            }
+            
+            .nav-controls {
+                bottom: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Video Background - CHANGED TO dt1.mp4 -->
+    <div class="video-bg">
+        <video autoplay muted loop playsinline>
+            <source src="dt1.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Header -->
+    <header class="presentation-header">
+        <div class="logo">
+            <i class="fas fa-bee"></i>
+            <div class="logo-text">
+                <h1>BEE GENERATION</h1>
+                <h2>Ubu bworozi bw'Inzuki</h2>
+            </div>
+        </div>
+        <div class="slide-counter">
+            <span id="currentSlide">1</span> / <span id="totalSlides">14</span>
+        </div>
+    </header>
+
+    <!-- Slides Container - ALL SLIDES CONTENT REMAINS THE SAME -->
+    <div class="slides-container" id="slidesContainer">
+        <!-- Slide 1: Introduction -->
+        <div class="slide active" id="slide1">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <div class="slide-number">1</div>
+                    <h1 class="slide-title">INTANGIRIRO</h1>
+                </div>
+                <div class="slide-body">
+                    <div class="financial-cards">
+                        <div class="card">
+                            <h4><i class="fas fa-user-tie"></i> WATEGUWE NA</h4>
+                            <p><strong>K.DJARIRU</strong></p>
+                            <p><strong>MM.PRINCE</strong></p>
+                        </div>
+                    </div>
+                    
+                    <p>Ubu bworozi bw'inzuki ni umushinga wateguriwe umuntu wese cyane cyane urubyiruko ruhura n'icyibazo cy'ubushomeri igihe rurangije amashuri yisumbuye rukaba rufite igishoro gito ugamije:</p>
+                    
+                    <div class="financial-cards">
+                        <div class="card">
+                            <h4><i class="fas fa-leaf"></i> KUBUNGABUNGA</h4>
+                            <p>Ibidukikije</p>
+                            <p>inzuki zicwa n'imiti</p>
+                        </div>
+                        
+                        <div class="card">
+                            <h4><i class="fas fa-chart-line"></i> GUTEZA IMBERE</h4>
+                            <p>Umusaruro w'ubuki</p>
+                            <p>Ubukungu bw'urubyiruko</p>
+                        </div>
+                        
+                        <div class="card">
+                            <h4><i class="fas fa-money-bill-wave"></i> KWINJIZA</h4>
+                            <p>Inyungu zifatika</p>
+                            <p>Mu gihe gito</p>
+                        </div>
+                    </div>
+                    
+                    <div class="highlight">
+                        <p> Umushinga wateguriwe umunyeshuri urangije <strong>S6/L5</strong>, ufite ubushake bwo gutangira entrepreneurship.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Problem Statement -->
+        <div class="slide" id="slide2">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <div class="slide-number">2</div>
+                    <h1 class="slide-title">IKIBAZO UJE GUKEMURA</h1>
+                </div>
+                <div class="slide-body">
+                    <p>Mu bice byinshi by'u Rwanda, haracyari ibibazo bikurikira:</p>
+                    
+                    <div class="financial-cards">
+                        <div class="card">
+                            <h4><i class="fas fa-times-circle"></i> KUBURA</h4>
+                            <p>Ubuki bufite ubuziranenge</p>
+                            
+                        </div>
+                        
+                        <div class="card">
+                            <h4><i class="fas fa-users"></i> ABOROZI BAKE</h4>
+                            <p>abarozi bake</p>
+                            <p>B'inzuki bituma</p>
+                            <p>Isoko rituzuzwa</p>
+                        </div>
+                        
+                        <div class="card">
+                            <h4><i class="fas fa-user-graduate"></i> URUBYIRUKO</h4>
+                            <p>Rutinya gutangirira</p>
+                            <p>ku mishinga mito</p>
+                        </div>
+                    </div>
+                    
+                    <div class="financial-cards">
+                        <div class="card">
+                            <h4><i class="fas fa-tree"></i> IBIDUKIKIJE</h4>
+                            <p>Kudafatanya</p>
+                            <p>No kubungabunga</p>
+                        </div>
+                    </div>
+                    
+                    <div class="highlight">
+                        <p><strong>Icyo Umushinga uzatanga:</strong> Uyu mushinga uzatanga ibisubizo binyuze mu bworozi bw'inzuki butanga ubuki bwiza kandi bugezweho.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Objectives -->
+        <div class="slide" id="slide3">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <div class="slide-number">3</div>
+                    <h1 class="slide-title">INTEGO Z'UMUSHINGA</h1>
+                </div>
+                <div class="slide-body">
+                    <h3><i class="fas fa-bullseye"></i> INTEGO NYAMUKURU:</h3>
+                    <p>Gutanga ubuki bufite ubuziranenge no guteza imbere ubukungu bw'urubyiruko rutangira ubuzima bwo kwihangira imirimo.</p>
+                    
+                    <div class="financial-cards">
+                        <div class="card">
+                            <h4><i class="fas fa-hive"></i> 1. UBUVUMVU BUGEZWEHO</h4>
+                            <P>gukoresha imizinga ya</P>
+                            <p>Kenyan Top-Bar Hives 2</p>
+                        </div>
+                        
+                        <div class="card">
+                            <h4><i class="fas fa-weight"></i> 2. GUKORA</h4>
+                            <p>35 kg/season</p>
+                            <p>Production target</p>
+                        </div>
+                        
+                        <div class="card">
+                            <h4><i class="fas fa-expand-alt"></i> 3. KWAGURA</h4>
+                            <p>Hives 5+ in 2 years</p>
+                            <p>Business expansion</p>
+                        </div>
+                    </div>
+                    
+                    <div class="financial-cards">
+                        <div class="card">
+                            <h4><i class="fas fa-graduation-cap"></i> 4. KONGERA</h4>
+                            <p>Ubushobozi</p>
+                            <p>Entrepreneurship skills</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Project Feasibility -->
+        <div class="slide" id="slide4">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <div class="slide-number">4</div>
+                    <h1 class="slide-title">ISOBANURASHUSHO</h1>
+                </div>
+                <div class="slide-body">
+                    <h3><i class="fas fa-cogs"></i> APIARY Y'UMUSHINGA:</h3>
+                    
+                    <div class="financial-cards">
+                        <div class="card">
+                            <h4><i class="fas fa-hive"></i> imizinga</h4>
+                            <p>Kenyan Top-Bar 2</p>
+                            <p>imizinga igezweho kandi ikora neza</p>
+                        </div>
+                        
+                        <div class="card">
+                            <h4><i class="fas fa-bugs"></i> COLONIES</h4>
+                            <p>2 bee colonies</p>
+                            <p>zihangana n'imihindagurikire y'ikirere </p>
+                        </div>
+                        
+                        <div class="card">
+                            <h4><i class="fas fa-tools"></i> IBIKORESHO</h4>
+                            <p>ibikoresho byuzuye</p>
+                            <p>harimo nibikoresho by'ubwirinzi</p>
+                        </div>
+                    </div>
+                    
+                    <div class="financial-cards">
+                        <div class="card">
+                            <h4><i class="fas fa-box"></i> Gupfunyika</h4>
+                            <p>10 jars + labels</p>
+                            <p>ibirango byacu</p>
+                        </div>
+                    </div>
+                    
+                    <div class="highlight">
+                        <h3><i class="fas fa-chart-line"></i> UMUSARURO UTEGEREJWE:</h3>
+                        <p>Umusaruro uzajya uboneka <strong>2 mu mwaka</strong>, buri<a href="tel:250786334207">hy</a> season ubuki bushobora kugera kuri <strong>35 kg</strong>.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Market Analysis -->
+        <div class="slide" id="slide5">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <div class="slide-number">5</div>
+                    <h1 class="slide-title">ISOKO RY'UBUKI</h1>
+                </div>
+                <div class="slide-body">
+                    <h3><i class="fas fa-users"></i> ABAGUZI BINGENZI:</h3>
+                    
+                    <div class="financial-cards">
+                        <div class="card">
+                            <h4><i class="fas fa-home"></i> ABATURAGE</h4>
+                            <p>Bo mu karere</p>
+                            <p>Local community</p>
+                        </div>
+                        
+                        <div class="card">
+                            <h4><i class="fas fa-clinic-medical"></i> AMADUKA</h4>
+                            <p>Ubuvuzi gakondo</p>
+                            <p>ndetse n'imiti</p>
+                        </div>
+                        
+                        <div class="card">
+                            <h4><i class="fas fa-hotel"></i> HOTELI</h4>
+                            <p>N'amacumbi</p>
+                            <p>Hotels & restaurants</p>
+                        </div>
+                    </div>
+                    
+                    <div class="financial-cards">
+                        <div class="card">
+                            <h4><i class="fas fa-user-graduate"></i> ABANYESHURI</h4>
+                            <p>& Abarezi</p>
+                            <p>Students & teachers</p>
+                        </div>
+                    </div>
+                    
+                    <h3><i class="fas fa-tags"></i> IGICIRO:</h3>
+                    <p>1kg y'ubuki mu Rwanda igura <strong>6,000 – 8,000 RWF</strong>.</p>
+                    
+                    <div class="highlight">
+                        <h3><i class="fas fa-trophy"></i> ICYO TUZARUSHA ABANDI:</h3>
+                        <ul>
+                            <li>Ubuki bwiza bukomoka ku mizinga ifite isuku</li>
+                            <li>gukoresha igiciro gito</li>
+                            <li>Packaging nziza ifite ibirango</li>
+                            <li>Gukoresha imizinga igezweho (KTBH)</li>
+                            <li>gukoresha & gutangiza igiciro gito</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Startup Capital - TABLE 1 -->
+        <div class="slide" id="slide6">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <div class="slide-number">6</div>
+                    <h1 class="slide-title">IGISHORO GIKENEWE</h1>
+                </div>
+                <div class="slide-body">
+                    <h3><i class="fas fa-money-bill-wave"></i> IGISHORO: 300,000 RWF</h3>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>IBIKORESHO</th>
+                                    <th>IGISOBANURO</th>
+                                    <th>IGICIRO (RWF)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>A) IMIZINGA (2)</strong></td>
+                                    <td>Kenyan Top-Bar Hives</td>
+                                    <td>110,000</td>
+                                </tr>
+                                <tr>
+                                    <td>• umuzinga 1</td>
+                                    <td>Gushyiraho umuzinga byuzuye</td>
+                                    <td>55,000</td>
+                                </tr>
+                                <tr>
+                                    <td>• umuzinga 2</td>
+                                    <td>Gushyiraho umuzinga byuzuye</td>
+                                    <td>55,000</td>
+                                </tr>
+                                
+                                <tr>
+                                    <td><strong>B) Imiryango y’inzuki (2)</strong></td>
+                                    <td>Colonies z'Inzuki</td>
+                                    <td>85,000</td>
+                                </tr>
+                                <tr>
+                                    <td>• Colony 1</td>
+                                    <td> colony YUZUYE</td>
+                                    <td>50,000</td>
+                                </tr>
+                                <tr>
+                                    <td>• Colony 2</td>
+                                    <td>umuryango shingiro w’inzuki</td>
+                                    <td>35,000</td>
+                                </tr>
+                                
+                                <tr>
+                                    <td><strong>C) ibikoresho</strong></td>
+                                    <td>ifumber, umwambaro, ga, ibikoresho by'UBUVUMVU</td>
+                                    <td>50,000</td>
+                                </tr>
+                                
+                                <tr>
+                                    <td><strong>D) Gupfunyika </strong></td>
+                                    <td> Gupfunyika + Gutegura aho kororera inzuki</td>
+                                    <td>5,000</td>
+                                </tr>
+                                
+                                <tr>
+                                    <td><strong>E) ubutaka & ubwishingizi</strong></td>
+                                    <td>Ubukode n'ubwishingizi</td>
+                                    <td>50,000</td>
+                                </tr>
+                                
+                                <tr style="background: linear-gradient(90deg, rgba(3, 247, 36, 0.1), rgba(26, 14, 249, 0.2)); font-weight: bold;">
+                                    <td colspan="2"><strong>TOTAL START-UP COST</strong></td>
+                                    <td><strong>300,000 RWF</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Revenue Projection - TABLE 2 -->
+        <div class="slide" id="slide7">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <div class="slide-number">7</div>
+                    <h1 class="slide-title">INYUNGU IZAVAMO</h1>
+                </div>
+                <div class="slide-body">
+                    <h3><i class="fas fa-chart-bar"></i> UMUSARURO UTEGEREJWE:</h3>
+                    
+                    <div class="financial-cards">
+                        <div class="card">
+                            <h4><i class="fas fa-hive"></i> umuzinga wa 1</h4>
+                            <p>15–20 kg</p>
+                            <p>buri season</p>
+                        </div>
+                        
+                        <div class="card">
+                            <h4><i class="fas fa-hive"></i> umuzinga wa 2</h4>
+                            <p>15–20 kg</p>
+                            <p>Buri season</p>
+                        </div>
+                        
+                        <div class="card">
+                            <h4><i class="fas fa-calculator"></i> TOTAL</h4>
+                            <p>35 kg/season</p>
+                            <p>× 2 seasons/ku mwaka</p>
+                        </div>
+                    </div>
+                    
+                    <div class="financial-cards">
+                        <div class="card">
+                            <h4><i class="fas fa-weight"></i> Mu mwaka</h4>
+                            <p>70 kg/year</p>
+                            <p>umusaruro wose hamwe</p>
+                        </div>
+                        
+                        <div class="card">
+                            <h4><i class="fas fa-money-bill"></i> IBYINJIR</h4>
+                            <p>490,000 RWF</p>
+                            <p>ku mwaka</p>
+                        </div>
+                        
+                        <div class="card">
+                            <h4><i class="fas fa-coins"></i> INYUNGU</h4>
+                            <p>190,000 RWF</p>
+                            <p>Net profit/year</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Income Statement - TABLE 3 -->
+        <div class="slide" id="slide8">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <div class="slide-number">8</div>
+                    <h1 class="slide-title">RAPORO Y'YIMARI</h1>
+                </div>
+                <div class="slide-body">
+                    <h3><i class="fas fa-file-invoice-dollar"></i> INCOME STATEMENT (YEARS 1-5)</h3>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>UMWAKA</th>
+                                    <th>UBUKI (kg)</th>
+                                    <th>IBYINJIRA (RWF)</th>
+                                    <th>IBISOHOKA (RWF)</th>
+                                    <th>INYUNGU (RWF)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>1</strong></td>
+                                    <td><strong>70</strong></td>
+                                    <td><strong>490,000</strong></td>
+                                    <td><strong>300,000</strong></td>
+                                    <td><strong>190,000</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>2</strong></td>
+                                    <td><strong>140</strong></td>
+                                    <td><strong>980,000</strong></td>
+                                    <td><strong>350,000</strong></td>
+                                    <td><strong>630,000</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>3</strong></td>
+                                    <td><strong>210</strong></td>
+                                    <td><strong>1,470,000</strong></td>
+                                    <td><strong>400,000</strong></td>
+                                    <td><strong>1,070,000</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>4</strong></td>
+                                    <td><strong>280</strong></td>
+                                    <td><strong>1,960,000</strong></td>
+                                    <td><strong>450,000</strong></td>
+                                    <td><strong>1,510,000</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>5</strong></td>
+                                    <td><strong>350</strong></td>
+                                    <td><strong>2,450,000</strong></td>
+                                    <td><strong>500,000</strong></td>
+                                    <td><strong>1,950,000</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Cash Flow Statement - TABLE 4 -->
+        <div class="slide" id="slide9">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <div class="slide-number">9</div>
+                    <h1 class="slide-title">CASH FLOW STATEMENT</h1>
+                </div>
+                <div class="slide-body">
+                    <h3><i class="fas fa-money-check-alt"></i> CASH FLOW STATEMENT (YEAR 1 EXAMPLE)</h3>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>Cash Inflows (RWF)</th>
+                                    <th>Cash Outflows (RWF)</th>
+                                    <th>Net Cash Flow (RWF)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Jan</strong></td>
+                                    <td><strong>0</strong></td>
+                                    <td><strong>300,000</strong></td>
+                                    <td><strong>-300,000</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Feb–May</strong></td>
+                                    <td><strong>0</strong></td>
+                                    <td><strong>0</strong></td>
+                                    <td><strong>0</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Jun</strong></td>
+                                    <td><strong>245,000</strong></td>
+                                    <td><strong>0</strong></td>
+                                    <td><strong>+245,000</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Jul–Sep</strong></td>
+                                    <td><strong>0</strong></td>
+                                    <td><strong>0</strong></td>
+                                    <td><strong>0</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Oct</strong></td>
+                                    <td><strong>245,000</strong></td>
+                                    <td><strong>0</strong></td>
+                                    <td><strong>+245,000</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Nov–Dec</strong></td>
+                                    <td><strong>0</strong></td>
+                                    <td><strong>0</strong></td>
+                                    <td><strong>0</strong></td>
+                                </tr>
+                                <tr style="background: linear-gradient(90deg, rgba(246, 176, 38, 0.1), rgba(230, 126, 34, 0.2)); font-weight: bold;">
+                                    <td><strong>Total</strong></td>
+                                    <td><strong>490,000</strong></td>
+                                    <td><strong>300,000</strong></td>
+                                    <td><strong>+190,000</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <p><strong>👉 Mu myaka ikurikiraho, cash inflows iziyongera bitewe n'umusaruro w'ubuki.</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Balance Sheet - TABLE 5 -->
+        <div class="slide" id="slide10">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <div class="slide-number">10</div>
+                    <h1 class="slide-title">BALANCE SHEET</h1>
+                </div>
+                <div class="slide-body">
+                    <h3><i class="fas fa-balance-scale"></i> BALANCE SHEET (YEARS 1-5)</h3>
+                    
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Year</th>
+                                    <th>Fixed Assets (RWF)</th>
+                                    <th>Cash (Profit)</th>
+                                    <th>Total Assets</th>
+                                    <th>Liabilities</th>
+                                    <th>Equity</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>1</strong></td>
+                                    <td><strong>300,000</strong></td>
+                                    <td><strong>190,000</strong></td>
+                                    <td><strong>490,000</strong></td>
+                                    <td><strong>0</strong></td>
+                                    <td><strong>490,000</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>2</strong></td>
+                                    <td><strong>350,000</strong></td>
+                                    <td><strong>630,000</strong></td>
+                                    <td><strong>980,000</strong></td>
+                                    <td><strong>0</strong></td>
+                                    <td><strong>980,000</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>3</strong></td>
+                                    <td><strong>400,000</strong></td>
+                                    <td><strong>1,070,000</strong></td>
+                                    <td><strong>1,470,000</strong></td>
+                                    <td><strong>0</strong></td>
+                                    <td><strong>1,470,000</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>4</strong></td>
+                                    <td><strong>450,000</strong></td>
+                                    <td><strong>1,510,000</strong></td>
+                                    <td><strong>1,960,000</strong></td>
+                                    <td><strong>0</strong></td>
+                                    <td><strong>1,960,000</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>5</strong></td>
+                                    <td><strong>500,000</strong></td>
+                                    <td><strong>1,950,000</strong></td>
+                                    <td><strong>2,450,000</strong></td>
+                                    <td><strong>0</strong></td>
+                                    <td><strong>2,450,000</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: SWOT Analysis - CARDS WITH ANIMATIONS -->
+        <div class="slide" id="slide11">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <div class="slide-number">11</div>
+                    <h1 class="slide-title">SWOT ANALYSIS</h1>
+                </div>
+                <div class="slide-body">
+                    <div class="swot-grid">
+                        <div class="swot-item strengths">
+                            <h4><i class="fas fa-check-circle"></i> IMBARAGA</h4>
+                            <ul>
+                                <li>Igishoro gito: 300,000 RWF</li>
+                                <li>Isoko rikomeye</li>
+                                <li>Ingaruka nziza ku bidukikije</li>
+                                <li>Hives zigezweho (KTBH)</li>
+                                <li>Gufasha urubyiruko</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="swot-item weaknesses">
+                            <h4><i class="fas fa-exclamation-triangle"></i> INTEGE NKE</h4>
+                            <ul>
+                                <li>Umushinga utangirana</li>
+                                <li>Gushingira ku bihe</li>
+                                <li>Uburambe buke</li>
+                                <li>Packaging nkeya</li>
+                                <li>Ikiguzi cy'ubwishingizi</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="swot-item opportunities">
+                            <h4><i class="fas fa-bullseye"></i> AMAHIRWE</h4>
+                            <ul>
+                                <li>Isoko rikura</li>
+                                <li>Ubufatanye na NGOs</li>
+                                <li>Marketing ku mbuga</li>
+                                <li>Kwagura umushinga</li>
+                                <li>Gukora ibindi bicuruzwa</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="swot-item threats">
+                            <h4><i class="fas fa-radiation"></i> IBYAGO</h4>
+                            <ul>
+                                <li>Indwara z'inzuki</li>
+                                <li>Abarushanwa</li>
+                                <li>Impinduka z'ikirere</li>
+                                <li>Ihindagurika ry'igiciro</li>
+                                <li>Ubujura cyangwa vandalism</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="highlight" style="margin-top: 20px;">
+                        <p><strong>Ingamba:</strong> Kwihanganira ibibazo bishoboka bikoresheje ubwishingizi, kurinda inzuki ku ndwara, no gukora ubushakashatsi ku isoko buri gihe.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 12: Capital Sources & Sustainability - CARDS WITH ANIMATIONS -->
+        <div class="slide" id="slide12">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <div class="slide-number">12</div>
+                    <h1 class="slide-title">INGAMBA ZO KURAMIRA</h1>
+                </div>
+                <div class="slide-body">
+                    <h3><i class="fas fa-piggy-bank"></i> AMAHITAMO Y'IGISHORO:</h3>
+                    
+                    <div class="financial-cards">
+                        <div class="card">
+                            <h4><i class="fas fa-piggy-bank"></i> SAVINGS</h4>
+                            <p>Amahoro y'umunyeshuri</p>
+                            <p>Amafaranga yo mu kiruhuko</p>
+                            <p><strong>Personal investment</strong></p>
+                        </div>
+                        
+                        <div class="card">
+                            <h4><i class="fas fa-home"></i> FAMILY</h4>
+                            <p>Inkunga y'umuryango</p>
+                            <p>Kugurizwa n'ababyeyi</p>
+                            <p><strong>Family support</strong></p>
+                        </div>
+                        
+                        <div class="card">
+                            <h4><i class="fas fa-handshake"></i> GRANTS</h4>
+                            <p>Youth programs</p>
+                            <p>NGOs & Competitions</p>
+                            <p><strong>External funding</strong></p>
+                        </div>
+                    </div>
+                    
+                    <h3><i class="fas fa-seedling"></i> INGAMBA ZO KURAMIRA:</h3>
+                    
+                    <div class="financial-cards">
+                        <div class="card">
+                            <h4><i class="fas fa-expand-alt"></i> KWAGURA</h4>
+                            <p>Kongera hives</p>
+                            <p>Buri mwaka</p>
+                        </div>
+                        
+                        <div class="card">
+                            <h4><i class="fas fa-share-alt"></i> KWAMAMAZA</h4>
+                            <p>Ku mbuga nkoranyambaga</p>
+                            <p>Social media marketing</p>
+                        </div>
+                        
+                        <div class="card">
+                            <h4><i class="fas fa-handshake"></i> UBUFATANYE</h4>
+                            <p>N'abacuruzi</p>
+                            <p>Local partnerships</p>
+                        </div>
+                    </div>
+                    
+                    <div class="financial-cards">
+                        <div class="card">
+                            <h4><i class="fas fa-users"></i> AMASHYIRAHAMWE</h4>
+                            <p>Cooperative membership</p>
+                            <p>Borozi bashyize hamwe</p>
+                        </div>
+                        
+                        <div class="card">
+                            <h4><i class="fas fa-boxes"></i> VALUE ADDITION</h4>
+                            <p>Candles, propolis</p>
+                            <p>Royal jelly, etc.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 13: Expected Impact - CARDS WITH ANIMATIONS -->
+        <div class="slide" id="slide13">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <div class="slide-number">13</div>
+                    <h1 class="slide-title">INGARUKA NZIZA</h1>
+                </div>
+                <div class="slide-body">
+                    <div class="financial-cards">
+                        <div class="card">
+                            <h4><i class="fas fa-honey-pot"></i> UBUKI</h4>
+                            <p>Kongera umusaruro</p>
+                            <p>Ubuki bwiza</p>
+                            <p><strong>Quality improvement</strong></p>
+                        </div>
+                        
+                        <div class="card">
+                            <h4><i class="fas fa-users"></i> IMIRIMO</h4>
+                            <p>Guhanga imirimo</p>
+                            <p>Urubyiruko</p>
+                            <p><strong>Job creation</strong></p>
+                        </div>
+                        
+                        <div class="card">
+                            <h4><i class="fas fa-leaf"></i> BIDUKIKIJE</h4>
+                            <p>Pollination services</p>
+                            <p>Environmental protection</p>
+                            <p><strong>Eco-friendly</strong></p>
+                        </div>
+                    </div>
+                    
+                    <div class="financial-cards">
+                        <div class="card">
+                            <h4><i class="fas fa-graduation-cap"></i> UBUMENYI</h4>
+                            <p>Kwigisha entrepreneurship</p>
+                            <p>Abandi banyeshuri</p>
+                            <p><strong>Knowledge transfer</strong></p>
+                        </div>
+                        
+                        <div class="card">
+                            <h4><i class="fas fa-chart-line"></i> UBUKUNGU</h4>
+                            <p>Kunoza ubuzima</p>
+                            <p>Bw'umunyeshuri</p>
+                            <p><strong>Financial improvement</strong></p>
+                        </div>
+                    </div>
+                    
+                    <div class="highlight">
+                        <h3><i class="fas fa-handshake"></i> UBUFATANYE:</h3>
+                        <p>Umushinga ufatanyije n'ibikenerwa n'isoko ryo mu Rwanda, kuko ubuki bukenewe cyane kandi ibiciro byabwo biri hejuru. Ni amahirwe yo kwihangira imirimo y'urubyiruko.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 14: Conclusion - CARDS WITH ANIMATIONS -->
+        <div class="slide" id="slide14">
+            <div class="slide-content">
+                <div class="slide-header">
+                    <div class="slide-number">14</div>
+                    <h1 class="slide-title">IGISUBIZO</h1>
+                </div>
+                <div class="slide-body">
+                    <p>Ubu bworozi bw'inzuki ni umushinga uciriritse, ushoborwa n'umunyeshuri urangije S6/L5, kandi ushobora kwinjiza inyungu nyinshi mu gihe gito.</p>
+                    
+                    <div class="financial-cards">
+                        <div class="card">
+                            <h4><i class="fas fa-money-bill"></i> IGISHORO</h4>
+                            <p><strong>300,000 RWF</strong></p>
+                            <p>Start-up Capital</p>
+                            <p><small>Affordable for student</small></p>
+                        </div>
+                        
+                        <div class="card">
+                            <h4><i class="fas fa-chart-line"></i> INYUNGU</h4>
+                            <p><strong>190,000 RWF</strong></p>
+                            <p>Profit per year</p>
+                            <p><small>Year 1 return</small></p>
+                        </div>
+                        
+                        <div class="card">
+                            <h4><i class="fas fa-calendar-alt"></i> IGIHE</h4>
+                            <p><strong>1.5 Years</strong></p>
+                            <p>Return on investment</p>
+                            <p><small>Quick profitability</small></p>
+                        </div>
+                    </div>
+                    
+                    <div class="financial-cards">
+                        <div class="card">
+                            <h4><i class="fas fa-user-graduate"></i> URUBYIRUKO</h4>
+                            <p>Entrepreneurship</p>
+                            <p>Skills development</p>
+                            <p><strong>Youth empowerment</strong></p>
+                        </div>
+                        
+                        <div class="card">
+                            <h4><i class="fas fa-tree"></i> BIDUKIKIJE</h4>
+                            <p>Environmental care</p>
+                            <p>Sustainability</p>
+                            <p><strong>Eco-conscious</strong></p>
+                        </div>
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 20px; padding: 15px; background: linear-gradient(90deg, rgba(246, 176, 38, 0.08), rgba(230, 126, 34, 0.15)); border-radius: 8px;">
+                        <h3 style="color: var(--accent-color); font-size: 1.2rem;">MURAKOZE KUDUSOMA!</h3>
+                        <p style="font-weight: bold;">BEE GENERATION</p>
+                        <p style="font-style: italic; margin: 5px 0;"><small>"Kubungabunga inzuki, kuzamura ubukungu"</small></p>
+                        <p style="font-size: 0.9rem; margin-top: 5px;"><small>Wateguwe na: KARANGWA DJARIRU & MUGIRANEZA MUGISHA PRINCE</small></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Controls -->
+    <div class="slide-indicators" id="slideIndicators">
+        <!-- Indicators will be generated by JavaScript -->
+    </div>
+    
+    <div class="nav-controls">
+        <button class="nav-btn" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+        <button class="nav-btn" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <script>
+        // Slides management
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        let currentSlide = 0;
+        
+        // Update counters
+        document.getElementById('totalSlides').textContent = totalSlides;
+        
+        // Generate indicators
+        const indicatorsContainer = document.getElementById('slideIndicators');
+        for (let i = 0; i < totalSlides; i++) {
+            const indicator = document.createElement('div');
+            indicator.className = 'indicator';
+            if (i === 0) indicator.classList.add('active');
+            indicator.addEventListener('click', () => goToSlide(i));
+            indicatorsContainer.appendChild(indicator);
+        }
+        
+        // Update progress bar
+        function updateProgressBar() {
+            const progress = ((currentSlide + 1) / totalSlides) * 100;
+            document.getElementById('progressBar').style.width = `${progress}%`;
+        }
+        
+        // Go to specific slide
+        function goToSlide(index) {
+            if (index < 0 || index >= totalSlides) return;
+            
+            // Update current slide
+            slides[currentSlide].classList.remove('active');
+            slides[currentSlide].classList.add('prev');
+            
+            currentSlide = index;
+            
+            slides[currentSlide].classList.remove('prev');
+            slides[currentSlide].classList.add('active');
+            
+            // Update indicators
+            document.querySelectorAll('.indicator').forEach((indicator, i) => {
+                indicator.classList.toggle('active', i === currentSlide);
+            });
+            
+            // Update counter
+            document.getElementById('currentSlide').textContent = currentSlide + 1;
+            
+            // Update progress bar
+            updateProgressBar();
+        }
+        
+        // Next slide
+        document.getElementById('nextBtn').addEventListener('click', () => {
+            if (currentSlide < totalSlides - 1) {
+                goToSlide(currentSlide + 1);
+            } else {
+                goToSlide(0);
+            }
+        });
+        
+        // Previous slide
+        document.getElementById('prevBtn').addEventListener('click', () => {
+            if (currentSlide > 0) {
+                goToSlide(currentSlide - 1);
+            } else {
+                goToSlide(totalSlides - 1);
+            }
+        });
+        
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                document.getElementById('nextBtn').click();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                document.getElementById('prevBtn').click();
+            } else if (e.key >= '1' && e.key <= '9') {
+                const slideNum = parseInt(e.key) - 1;
+                if (slideNum < totalSlides) {
+                    goToSlide(slideNum);
+                }
+            }
+        });
+        
+        // Touch/swipe support for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+        
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+        
+        document.addEventListener('touchend', (e) => {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+        
+        function handleSwipe() {
+            const swipeThreshold = 50;
+            
+            if (touchEndX < touchStartX - swipeThreshold) {
+                document.getElementById('nextBtn').click();
+            }
+            
+            if (touchEndX > touchStartX + swipeThreshold) {
+                document.getElementById('prevBtn').click();
+            }
+        }
+        
+        // Initialize progress bar
+        updateProgressBar();
+        
+        // Kurema inzuki z'inyarwanda
+        function createRwandaBee() {
+            const bee = document.createElement('div');
+            bee.className = 'rwanda-bee';
+            
+            // Random size variation
+            const size = 1.7 + Math.random() * 0.8;
+            bee.style.transform = `scale(${size})`;
+            
+            // Random starting position (left side)
+            const startY = Math.random() * 100;
+            bee.style.setProperty('--random-y', `${startY}vh`);
+            bee.style.top = `${startY}%`;
+            bee.style.left = '-100px';
+            
+            // Random animation duration
+            const flyDuration = 15 + Math.random() * 15;
+            const wingDuration = 0.08 + Math.random() * 0.04;
+            
+            // Create bee body structure
+            bee.innerHTML = `
+                <div class="bee-trail"></div>
+                <div class="bee-body">
+                    <div class="bee-stripes">
+                        <div class="stripe"></div>
+                        <div class="stripe"></div>
+                        <div class="stripe"></div>
+                    </div>
+                    <div class="bee-wings">
+                        <div class="wing"></div>
+                        <div class="wing"></div>
+                    </div>
+                    <div class="bee-head">
+                        <div class="bee-eye"></div>
+                        <div class="bee-eye"></div>
+                        <div class="bee-antenna"></div>
+                        <div class="bee-antenna"></div>
+                    </div>
+                    <div class="bee-pollen"></div>
+                </div>
+            `;
+            
+            // Add bee to body
+            document.body.appendChild(bee);
+            
+            // Start flying animation
+            setTimeout(() => {
+                bee.style.animation = `rwandaBeeFly ${flyDuration}s linear forwards`;
+                
+                // Adjust wing animation speed
+                const wings = bee.querySelectorAll('.wing');
+                wings.forEach(wing => {
+                    wing.style.animationDuration = `${wingDuration}s`;
+                });
+                
+                // Remove bee after animation completes
+                setTimeout(() => {
+                    bee.remove();
+                }, flyDuration * 1000);
+            }, 100);
+            
+            return bee;
+        }
+        
+        // Create multiple bees
+        function createBeeSwarm() {
+            // Create initial bees
+            for (let i = 0; i < 3; i++) {
+                setTimeout(() => {
+                    createRwandaBee();
+                }, i * 2000);
+            }
+            
+            // Continue creating bees periodically
+            setInterval(() => {
+                if (Math.random() > 0.3) { // 70% chance to create a bee
+                    createRwandaBee();
+                }
+            }, 3000);
+        }
+        
+        // Start bee swarm when page loads
+        document.addEventListener('DOMContentLoaded', createBeeSwarm);
+        
+        // Also add some static background bees for depth
+        function createStaticBees() {
+            const staticBeePositions = [
+                {top: '15%', left: '10%', size: 0.3},
+                {top: '40%', left: '85%', size: 0.4},
+                {top: '70%', left: '15%', size: 0.35},
+                {top: '25%', left: '90%', size: 0.25},
+                {top: '85%', left: '80%', size: 0.5},
+                {top: '60%', left: '5%', size: 0.45}
+            ];
+            
+            staticBeePositions.forEach(pos => {
+                const staticBee = document.createElement('div');
+                staticBee.className = 'rwanda-bee';
+                staticBee.style.position = 'fixed';
+                staticBee.style.top = pos.top;
+                staticBee.style.left = pos.left;
+                staticBee.style.transform = `scale(${pos.size})`;
+                staticBee.style.opacity = '0.15';
+                staticBee.style.zIndex = '0';
+                staticBee.style.animation = 'none';
+                
+                staticBee.innerHTML = `
+                    <div class="bee-body">
+                        <div class="bee-stripes">
+                            <div class="stripe"></div>
+                            <div class="stripe"></div>
+                            <div class="stripe"></div>
+                        </div>
+                        <div class="bee-wings">
+                            <div class="wing"></div>
+                            <div class="wing"></div>
+                        </div>
+                        <div class="bee-head">
+                            <div class="bee-eye"></div>
+                            <div class="bee-eye"></div>
+                            <div class="bee-antenna"></div>
+                            <div class="bee-antenna"></div>
+                        </div>
+                    </div>
+                `;
+                
+                // Add subtle floating animation
+                staticBee.style.animation = `float 6s ease-in-out infinite`;
+                staticBee.style.animationDelay = `${Math.random() * 2}s`;
+                
+                document.body.appendChild(staticBee);
+            });
+        }
+        
+        // Create static bees
+        createStaticBees();
+
+        // Add hover effect to cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.card, .swot-item');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-12px) scale(1.03)';
+                    this.style.boxShadow = '0 15px 30px rgba(0, 0, 0, 0.15)';
+                    if (this.classList.contains('card')) {
+                        this.style.background = 'rgba(255, 255, 255, 0.95)';
+                    }
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                    this.style.boxShadow = '0 8px 16px rgba(0, 0, 0, 0.1)';
+                    if (this.classList.contains('card')) {
+                        this.style.background = 'rgba(255, 255, 255, 0.85)';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
